@@ -12,6 +12,28 @@
     "main": {
       "type": "product-information",
       "blocks": {
+        "mouradtest_recommendations_GaT9hp": {
+          "type": "shopify://apps/mouradtest/blocks/recommendations/01a005bc-ad1e-7ebb-822f-cda5f9f8f5e6",
+          "settings": {
+            "heading": "You may also like",
+            "layout": "grid",
+            "items_per_row": 4,
+            "mobile_columns": 2,
+            "max_products": 8,
+            "show_price": true,
+            "show_vendor": false,
+            "show_variant_picker": true,
+            "show_add_to_cart": true,
+            "card_border": true,
+            "card_shadow": false,
+            "card_radius": 8,
+            "autoplay": true,
+            "show_arrows": true,
+            "show_dots": true,
+            "accent_color": "#121212",
+            "button_style": "solid"
+          }
+        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
@@ -258,6 +280,9 @@
           ]
         }
       },
+      "block_order": [
+        "mouradtest_recommendations_GaT9hp"
+      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -391,6 +416,7 @@
       "block_order": [
         "text_cbcgyb"
       ],
+      "disabled": true,
       "name": "t:names.product_recommendations",
       "settings": {
         "product": "{{ closest.product }}",
