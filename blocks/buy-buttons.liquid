@@ -62,6 +62,9 @@
           ref="variantId"
           value="{{ product.selected_or_first_available_variant.id }}"
         >
+        {%- comment -%} Personalizer app: the shopper's fields, outside .product-form-buttons so a variant change keeps them. {%- endcomment -%}
+        {%- assign personalizer_id_prefix = 'AoPz-' | append: section.id | append: '-' | append: block.id | append: '-' | append: product.id -%}
+        {%- render 'app-personalizer', product: product, id_prefix: personalizer_id_prefix -%}
         {%- if block_settings.gift_card_form and product.gift_card? -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section, block: block -%}
           <span class="buy-buttons-block__bar">

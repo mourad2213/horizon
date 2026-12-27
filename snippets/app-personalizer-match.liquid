@@ -1,0 +1,35 @@
+{%- comment -%}
+  Personalizer app: prints the id of the option set this product shows, or nothing.
+  A set that names the product wins over an all-products set, then the older set wins
+  (the app's overlaps() in shared.ts says the same). Only active sets are read here.
+  The type name is the app's record type, $app:qxc1qzta-option_set.
+  Usage: {% capture set_id %}{% render 'app-personalizer-match', product: product %}{% endcapture %}
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- assign chosen_id = 0 -%}
+  {%- assign everything_id = 0 -%}
+  {%- for set in metaobjects['app--330513514497--qxc1qzta-option_set'].values -%}
+    {%- assign on_fields = set.config.value.fields | where: 'enabled', true -%}
+    {%- if on_fields.size == 0 -%}{%- continue -%}{%- endif -%}
+    {%- assign set_id = set.system.id -%}
+    {%- if set.all_products.value -%}
+      {%- if everything_id == 0 or set_id < everything_id -%}
+        {%- assign everything_id = set_id -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- for item in set.products.value -%}
+        {%- if item.id == product.id -%}
+          {%- if chosen_id == 0 or set_id < chosen_id -%}
+            {%- assign chosen_id = set_id -%}
+          {%- endif -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if chosen_id != 0 -%}
+    {{- chosen_id -}}
+  {%- elsif everything_id != 0 -%}
+    {{- everything_id -}}
+  {%- endif -%}
+{%- endif -%}

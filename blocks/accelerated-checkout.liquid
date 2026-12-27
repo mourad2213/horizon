@@ -16,8 +16,12 @@
   endif
 %}
 
+{% comment %} Personalizer app: express buttons skip the shopper's fields, so personalized products show none. {% endcomment %}
+{%- capture personalizer_set -%}{%- render 'app-personalizer-match', product: product -%}{%- endcapture -%}
+{%- assign personalizer_set = personalizer_set | strip -%}
+
 {% capture accelerated_checkout_button %}
-  {% if product != blank and form_obj != blank %}
+  {% if product != blank and form_obj != blank and personalizer_set == blank %}
     {{ form_obj | payment_button }}
   {% endif %}
 {% endcapture %}

@@ -164,6 +164,9 @@ class StickyAddToCartComponent extends Component {
    */
   handleAddToCartClick = async () => {
     if (!this.#targetAddToCartButton) return;
+    // Personalizer app: with a field missing or wrong, point at it instead of animating an add.
+    const personalized = this.#targetAddToCartButton.closest('form');
+    if (personalized?.querySelector('[data-ao-pz]') && !personalized.reportValidity()) return;
     this.#targetAddToCartButton.dataset.puppet = 'true';
     this.#targetAddToCartButton.click();
     const cartIcon = document.querySelector('.header-actions__cart-icon');

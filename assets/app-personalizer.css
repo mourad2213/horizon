@@ -1,0 +1,129 @@
+/*
+ * Personalizer app: the shopper's fields on the product page.
+ * The app's editor preview uses a copy of this file (app/personalizer/fields.css).
+ * Change both together. Classes only, so that the preview can draw them.
+ */
+.ao-pz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ao-pz-gap, 16px);
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  padding: var(--ao-pz-padding, 16px);
+  background: var(--ao-pz-bg, transparent);
+  color: var(--ao-pz-fg, inherit);
+  border: var(--ao-pz-border-width, 1px) solid var(--ao-pz-border, rgb(128 128 128 / 0.35));
+  border-radius: var(--ao-pz-radius, 8px);
+  text-align: start;
+}
+.ao-pz * {
+  box-sizing: border-box;
+}
+.ao-pz [hidden] {
+  display: none;
+}
+.ao-pz__heading {
+  margin: 0;
+  font-size: 1.125em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: inherit;
+}
+.ao-pz__intro {
+  margin: 4px 0 0;
+  font-size: 0.9em;
+  line-height: 1.45;
+  white-space: pre-line;
+  opacity: 0.75;
+}
+.ao-pz__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ao-pz__label {
+  display: block;
+  margin: 0;
+  font-size: 0.95em;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.ao-pz__required {
+  margin-inline-start: 2px;
+  color: var(--ao-pz-accent, #b42318);
+}
+.ao-pz__input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: max(16px, 1em);
+  line-height: 1.4;
+  color: var(--color-input-text, #1a1a1a);
+  background: var(--color-input-background, #fff);
+  border: 1px solid var(--color-input-border, rgb(128 128 128 / 0.5));
+  border-radius: min(var(--ao-pz-radius, 8px), 12px);
+}
+.ao-pz__input--area {
+  min-height: 92px;
+  resize: vertical;
+}
+.ao-pz__input--file {
+  padding: 8px;
+}
+.ao-pz__input--file::file-selector-button {
+  margin-inline-end: 10px;
+  padding: 3px 12px;
+  font: inherit;
+  font-size: 0.875em;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ao-pz__input:focus-visible,
+.ao-pz__box:focus-visible {
+  outline: 2px solid var(--ao-pz-accent, currentColor);
+  outline-offset: 1px;
+}
+.ao-pz__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.ao-pz__box {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--ao-pz-accent, auto);
+}
+.ao-pz__help,
+.ao-pz__count,
+.ao-pz__error {
+  margin: 0;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.ao-pz__help {
+  opacity: 0.75;
+}
+.ao-pz__count {
+  text-align: end;
+  opacity: 0.65;
+}
+.ao-pz__error {
+  color: #b42318;
+}
+.ao-pz__field--invalid .ao-pz__input {
+  border-color: #b42318;
+}

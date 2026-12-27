@@ -1,0 +1,214 @@
+{%- comment -%}
+  Personalizer app: the shopper's fields, rendered inside the product form so that they
+  travel with Add to cart as line item properties. assets/app-personalizer.js checks them.
+  The app's preview (app/personalizer/preview.tsx) draws the same elements and classes.
+  Everything here comes from the app's option set, so edit it in the app.
+  Usage: {% render 'app-personalizer', product: product, id_prefix: id_prefix %}
+{%- endcomment -%}
+{%- capture match_id -%}{%- render 'app-personalizer-match', product: product -%}{%- endcapture -%}
+{%- assign match_id = match_id | strip -%}
+
+{%- if match_id != blank -%}
+  {%- for set in metaobjects['app--330513514497--qxc1qzta-option_set'].values -%}
+    {%- capture current_id -%}{{ set.system.id }}{%- endcapture -%}
+    {%- if current_id != match_id -%}{%- continue -%}{%- endif -%}
+
+    {%- assign config = set.config.value -%}
+    {%- assign look = config.look -%}
+    {{ 'app-personalizer.css' | asset_url | stylesheet_tag }}
+    <div
+      class="ao-pz"
+      data-ao-pz
+      data-messages="{{ config.messages | json | escape }}"
+      data-utc-offset="{{ 'now' | date: '%z' }}"
+      data-locale="{{ request.locale.iso_code }}"
+      style="
+        --ao-pz-border-width: {{ look.borderWidth | plus: 0 }}px;
+        --ao-pz-radius: {{ look.radius | plus: 0 }}px;
+        --ao-pz-padding: {{ look.padding | plus: 0 }}px;
+        --ao-pz-gap: {{ look.gap | plus: 0 }}px;
+        {% if look.background != blank %}--ao-pz-bg: {{ look.background | escape }};{% endif %}
+        {% if look.textColor != blank %}--ao-pz-fg: {{ look.textColor | escape }};{% endif %}
+        {% if look.borderColor != blank %}--ao-pz-border: {{ look.borderColor | escape }};{% endif %}
+        {% if look.accentColor != blank %}--ao-pz-accent: {{ look.accentColor | escape }};{% endif %}
+      "
+    >
+      <input
+        type="hidden"
+        name="properties[_personalizer]"
+        value="{{ match_id }}"
+        data-ao-pz-marker
+        data-skip-node-update
+      >
+      {%- if config.heading != blank or config.intro != blank -%}
+        <div>
+          {%- if config.heading != blank -%}
+            <p class="ao-pz__heading">{{ config.heading | escape }}</p>
+          {%- endif -%}
+          {%- if config.intro != blank -%}
+            <p class="ao-pz__intro">{{ config.intro | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- for field in config.fields -%}
+        {%- unless field.enabled -%}{%- continue -%}{%- endunless -%}
+        {%- assign label = field.label | remove: '[' | remove: ']' | strip -%}
+        {%- if label == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign input_id = id_prefix | append: '-' | append: field.id | escape -%}
+        {%- assign help_id = input_id | append: '-help' -%}
+        {%- assign error_id = input_id | append: '-error' -%}
+
+        <div
+          class="ao-pz__field"
+          data-ao-pz-field="{{ field.type | escape }}"
+        >
+          {%- if field.type == 'checkbox' -%}
+            <span class="ao-pz__label">
+              {{- label | escape -}}
+              {%- if field.required -%}<span class="ao-pz__required" aria-hidden="true">*</span>{%- endif -%}
+            </span>
+            <label class="ao-pz__check">
+              <input
+                class="ao-pz__box"
+                id="{{ input_id }}"
+                type="checkbox"
+                name="properties[{{ label | escape }}]"
+                value="{{ field.checkboxText | default: 'Yes' | escape }}"
+                data-label="{{ label | escape }}"
+                aria-describedby="{% if field.help != blank %}{{ help_id }} {% endif %}{{ error_id }}"
+                {% if field.required %}required{% endif %}
+                data-skip-node-update
+              >
+              <span>{{ field.checkboxText | default: 'Yes' | escape }}</span>
+            </label>
+          {%- else -%}
+            <label
+              class="ao-pz__label"
+              for="{{ input_id }}"
+            >
+              {{- label | escape -}}
+              {%- if field.required -%}<span class="ao-pz__required" aria-hidden="true">*</span>{%- endif -%}
+            </label>
+
+            {%- case field.type -%}
+              {%- when 'image' -%}
+                <input
+                  class="ao-pz__input ao-pz__input--file"
+                  id="{{ input_id }}"
+                  type="file"
+                  name="properties[{{ label | escape }}]"
+                  accept="{% for type in field.fileTypes %}.{{ type | escape }}{% if type == 'jpg' %},.jpeg{% endif %}{% if type == 'heic' %},.heif{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}"
+                  data-label="{{ label | escape }}"
+                  data-max-mb="{{ field.maxSizeMb | plus: 0 }}"
+                  aria-describedby="{% if field.help != blank %}{{ help_id }} {% endif %}{{ error_id }}"
+                  {% if field.required %}required{% endif %}
+                  data-skip-node-update
+                >
+
+              {%- when 'textarea' -%}
+                <textarea
+                  class="ao-pz__input ao-pz__input--area"
+                  id="{{ input_id }}"
+                  name="properties[{{ label | escape }}]"
+                  rows="3"
+                  maxlength="{{ field.maxLength | plus: 0 }}"
+                  placeholder="{{ field.placeholder | escape }}"
+                  data-label="{{ label | escape }}"
+                  aria-describedby="{% if field.help != blank %}{{ help_id }} {% endif %}{{ error_id }}"
+                  {% if field.required %}required{% endif %}
+                  data-skip-node-update
+                ></textarea>
+
+              {%- when 'date' -%}
+                <input
+                  class="ao-pz__input"
+                  id="{{ input_id }}"
+                  type="date"
+                  name="properties[{{ label | escape }}]"
+                  data-label="{{ label | escape }}"
+                  data-min-days="{{ field.minDays | plus: 0 }}"
+                  data-max-days="{{ field.maxDays }}"
+                  data-blocked="{{ field.blockedWeekdays | join: ',' }}"
+                  aria-describedby="{% if field.help != blank %}{{ help_id }} {% endif %}{{ error_id }}"
+                  {% if field.required %}required{% endif %}
+                  data-skip-node-update
+                >
+
+              {%- when 'select' -%}
+                <select
+                  class="ao-pz__input"
+                  id="{{ input_id }}"
+                  name="properties[{{ label | escape }}]"
+                  data-label="{{ label | escape }}"
+                  aria-describedby="{% if field.help != blank %}{{ help_id }} {% endif %}{{ error_id }}"
+                  {% if field.required %}required{% endif %}
+                  data-skip-node-update
+                >
+                  <option
+                    value=""
+                    data-skip-node-update
+                  >
+                    {{- field.placeholder | default: 'Choose…' | escape -}}
+                  </option>
+                  {%- for option in field.options -%}
+                    <option
+                      value="{{ option | escape }}"
+                      data-skip-node-update
+                    >
+                      {{- option | escape -}}
+                    </option>
+                  {%- endfor -%}
+                </select>
+
+              {%- else -%}
+                <input
+                  class="ao-pz__input"
+                  id="{{ input_id }}"
+                  type="text"
+                  name="properties[{{ label | escape }}]"
+                  maxlength="{{ field.maxLength | plus: 0 }}"
+                  placeholder="{{ field.placeholder | escape }}"
+                  data-label="{{ label | escape }}"
+                  aria-describedby="{% if field.help != blank %}{{ help_id }} {% endif %}{{ error_id }}"
+                  {% if field.required %}required{% endif %}
+                  data-skip-node-update
+                >
+            {%- endcase -%}
+          {%- endif -%}
+
+          {%- if field.help != blank -%}
+            <p
+              class="ao-pz__help"
+              id="{{ help_id }}"
+            >
+              {{- field.help | escape -}}
+            </p>
+          {%- endif -%}
+          {%- if field.type == 'text' or field.type == 'textarea' -%}
+            <p
+              class="ao-pz__count"
+              data-ao-pz-count
+              aria-hidden="true"
+              data-skip-node-update
+            >
+              0/{{ field.maxLength | plus: 0 }}
+            </p>
+          {%- endif -%}
+          <p
+            class="ao-pz__error"
+            id="{{ error_id }}"
+            aria-live="polite"
+            data-skip-node-update
+            hidden
+          ></p>
+        </div>
+      {%- endfor -%}
+    </div>
+    <script
+      src="{{ 'app-personalizer.js' | asset_url }}"
+      defer
+    ></script>
+    {%- break -%}
+  {%- endfor -%}
+{%- endif -%}

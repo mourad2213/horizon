@@ -28,6 +28,43 @@
   endif
 %}
 
+{%- comment -%} Personalizer app: a personalized product is bought from its page, where its fields are. {%- endcomment -%}
+{%- capture personalizer_set -%}{%- render 'app-personalizer-match', product: product -%}{%- endcapture -%}
+{%- assign personalizer_set = personalizer_set | strip -%}
+
+{%- if personalizer_set != blank -%}
+  {%- assign personalizer_label = 'Personalize' -%}
+  {%- for set in metaobjects['app--330513514497--qxc1qzta-option_set'].values -%}
+    {%- capture current_id -%}{{ set.system.id }}{%- endcapture -%}
+    {%- if current_id == personalizer_set -%}
+      {%- assign personalizer_label = set.config.value.buttonLabel | default: personalizer_label -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  <quick-add-component
+    class="quick-add color-{{ color_scheme }}"
+    data-product-title="{{ product.title | escape }}"
+  >
+    <a
+      class="button quick-add__button add-to-cart-button"
+      href="{{ product.url }}"
+      aria-label="{{ personalizer_label | escape }}: {{ product.title | escape }}"
+      style="text-decoration: none;"
+    >
+      <span class="add-to-cart-text">
+        <span
+          aria-hidden="true"
+          class="svg-wrapper add-to-cart-icon"
+        >
+          {{- 'icon-add-to-cart.svg' | inline_asset_content -}}
+        </span>
+        <span class="add-to-cart-text__content is-visually-hidden-mobile">
+          <span><span>{{ personalizer_label | escape }}</span></span>
+        </span>
+      </span>
+    </a>
+  </quick-add-component>
+{%- else -%}
 <quick-add-component
   class="quick-add color-{{ color_scheme }} "
   ref="quickAdd"
@@ -112,5 +149,6 @@
     {%- endform -%}
   </product-form-component>
 </quick-add-component>
+{%- endif -%}
 
 {% render 'quick-add-styles' %}

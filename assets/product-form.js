@@ -652,7 +652,12 @@ class ProductFormComponent extends Component {
     if (this.#addToCartQueue.length > 0) {
       const queuedItems = [...this.#addToCartQueue];
       this.#addToCartQueue = [];
-      this.#processBatchAddToCart(queuedItems);
+      // Personalizer app: a batch request carries no line item properties, so send the form itself.
+      if (this.querySelector('[data-ao-pz]')) {
+        for (const item of queuedItems) this.#processAddToCart(item.variantId, item.quantity);
+      } else {
+        this.#processBatchAddToCart(queuedItems);
+      }
     }
 
     const { addToCartButtonContainer: currentAddToCartButtonContainer, acceleratedCheckoutButtonContainer } = this.refs;
