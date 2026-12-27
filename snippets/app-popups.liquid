@@ -1,0 +1,78 @@
+{% comment %}
+  Popups app: prints the popups that are turned on, and the signup form they use.
+  assets/app-popups.js draws them. The type name is the app's record type, $app:ao4o34pw-popup.
+  Nothing loads while no popup is on, or inside the theme editor.
+{% endcomment %}
+
+{%- assign popups = metaobjects['app--330513514497--ao4o34pw-popup'].values -%}
+
+{%- if popups.size > 0 and request.design_mode == false -%}
+  {%- assign has_signup = false -%}
+  <script type="application/json" id="ao-popups-data">
+    {
+      "page": {{ template.name | json }},
+      "root": {{ routes.root_url | json }},
+      "utcOffset": {{ 'now' | date: '%z' | json }},
+      "closeLabel": {{ 'actions.close' | t | json }},
+      "popups": [
+        {%- for popup in popups -%}
+          {%- if popup.config.value.emailSignup -%}{%- assign has_signup = true -%}{%- endif -%}
+          {%- assign image = popup.image.value -%}
+          {%- unless forloop.first -%},{%- endunless -%}
+          {
+            "id": {{ popup.system.id | json }},
+            "startsOn": {% if popup.starts_on.value %}{{ popup.starts_on.value | date: '%Y-%m-%d' | json }}{% else %}""{% endif %},
+            "endsOn": {% if popup.ends_on.value %}{{ popup.ends_on.value | date: '%Y-%m-%d' | json }}{% else %}""{% endif %},
+            "image": {% if image %}{{ image | image_url: width: 1200 | json }}{% else %}""{% endif %},
+            "config": {{ popup.config.value | json | replace: '<', '\u003c' }}
+          }
+        {%- endfor -%}
+      ]
+    }
+  </script>
+
+  {%- if has_signup -%}
+    <div
+      id="ao-popups-signup"
+      hidden
+    >
+      {%- form 'customer', id: 'ao-popup-signup', class: 'ao-pop__form' -%}
+        <input
+          type="hidden"
+          name="contact[tags]"
+          value="newsletter,popup"
+        >
+        <input
+          class="ao-pop__input"
+          type="email"
+          name="contact[email]"
+          autocomplete="email"
+          autocapitalize="off"
+          autocorrect="off"
+          aria-label="{{ 'blocks.email_signup.label' | t }}"
+          required
+        >
+        <button
+          type="submit"
+          class="ao-pop__submit"
+        >
+          {{ 'actions.sign_up' | t }}
+        </button>
+        {%- if form.errors -%}
+          <p
+            class="ao-pop__error"
+            role="alert"
+          >
+            {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+          </p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+
+  {{ 'app-popups.css' | asset_url | stylesheet_tag }}
+  <script
+    src="{{ 'app-popups.js' | asset_url }}"
+    defer
+  ></script>
+{%- endif -%}

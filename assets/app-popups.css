@@ -1,0 +1,586 @@
+/*
+ * Popups app. The popup box styles above the "Store placement" marker are copied
+ * into the app's popup-css.ts for the editor preview: change both together.
+ */
+
+.ao-pop,
+.ao-pop * {
+  box-sizing: border-box;
+}
+
+.ao-pop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  width: min(var(--ao-width), 100%);
+  max-height: 100%;
+  overflow: hidden;
+  background: var(--ao-bg);
+  color: var(--ao-fg);
+  border-radius: var(--ao-radius);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.22);
+  font-family: var(--font-body--family, Inter, system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: center;
+}
+
+.ao-pop .ao-pop__close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ao-bg);
+  color: var(--ao-fg);
+  font-family: system-ui, sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ao-pop .ao-pop__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+
+.ao-pop .ao-pop__media {
+  position: relative;
+  flex: none;
+}
+
+.ao-pop .ao-pop__media img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  max-width: none;
+  object-fit: cover;
+}
+
+.ao-pop .ao-pop__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 40px 32px 28px;
+  position: relative;
+}
+
+.ao-pop.ao-align--left {
+  text-align: left;
+}
+
+.ao-pop.ao-align--left .ao-pop__body {
+  align-items: flex-start;
+}
+
+.ao-pop.ao-align--right {
+  text-align: right;
+}
+
+.ao-pop.ao-align--right .ao-pop__body {
+  align-items: flex-end;
+}
+
+.ao-pop .ao-pop__heading {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading--family, Inter, system-ui, sans-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.ao-pop .ao-pop__text {
+  margin: 0;
+  color: inherit;
+  font-size: 15px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.ao-pop .ao-pop__code {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  border: 2px dashed currentColor;
+  border-radius: calc(var(--ao-radius) / 2);
+}
+
+.ao-pop .ao-pop__code-value {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+
+.ao-pop .ao-pop__copy {
+  min-height: 0;
+  margin: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: calc(var(--ao-radius) / 2);
+  background: var(--ao-fg);
+  color: var(--ao-bg);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ao-pop .ao-pop__signup {
+  width: 100%;
+}
+
+.ao-pop .ao-pop__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+
+.ao-pop .ao-pop__input {
+  flex: 1 1 180px;
+  min-width: 0;
+  height: 46px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid rgb(0 0 0 / 0.3);
+  border-radius: calc(var(--ao-radius) / 2);
+  background: #fff;
+  color: #111;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 44px;
+  text-align: start;
+}
+
+.ao-pop .ao-pop__button,
+.ao-pop .ao-pop__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: calc(var(--ao-radius) / 2);
+  background: var(--ao-btn);
+  color: var(--ao-btn-fg);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ao-pop .ao-pop__submit {
+  flex: 1 0 auto;
+}
+
+.ao-pop .ao-pop__error {
+  width: 100%;
+  margin: 0;
+  font-size: 13px;
+}
+
+.ao-pop .ao-pop__success {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ao-pop .ao-pop__dismiss {
+  min-height: 0;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: underline;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.ao-pop button:focus-visible,
+.ao-pop a:focus-visible,
+.ao-pop input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Image beside the text */
+.ao-pop.ao-img--left .ao-pop__inner,
+.ao-pop.ao-img--right .ao-pop__inner {
+  flex-direction: row;
+}
+
+.ao-pop.ao-img--right .ao-pop__inner {
+  flex-direction: row-reverse;
+}
+
+.ao-pop.ao-img--left .ao-pop__media,
+.ao-pop.ao-img--right .ao-pop__media {
+  flex: 0 0 42%;
+  min-height: 300px;
+}
+
+.ao-pop.ao-img--left .ao-pop__media img,
+.ao-pop.ao-img--right .ao-pop__media img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.ao-pop.ao-img--left .ao-pop__body,
+.ao-pop.ao-img--right .ao-pop__body {
+  flex: 1;
+  justify-content: center;
+}
+
+.ao-pop.ao-img--left:dir(rtl) .ao-pop__inner {
+  flex-direction: row-reverse;
+}
+
+.ao-pop.ao-img--right:dir(rtl) .ao-pop__inner {
+  flex-direction: row;
+}
+
+/* Image behind the text, tinted with the background color */
+.ao-pop.ao-img--background .ao-pop__media {
+  position: absolute;
+  inset: 0;
+}
+
+.ao-pop.ao-img--background .ao-pop__media img {
+  height: 100%;
+}
+
+.ao-pop.ao-img--background .ao-pop__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ao-bg);
+  opacity: 0.62;
+}
+
+.ao-pop.ao-img--background .ao-pop__body {
+  justify-content: center;
+  min-height: 340px;
+}
+
+@container (max-width: 520px) {
+  .ao-pop.ao-img--left .ao-pop__inner,
+  .ao-pop.ao-img--right .ao-pop__inner,
+  .ao-pop.ao-img--left:dir(rtl) .ao-pop__inner,
+  .ao-pop.ao-img--right:dir(rtl) .ao-pop__inner {
+    flex-direction: column;
+  }
+
+  .ao-pop.ao-img--left .ao-pop__media,
+  .ao-pop.ao-img--right .ao-pop__media {
+    flex: none;
+    min-height: 0;
+    height: 180px;
+  }
+
+  .ao-pop .ao-pop__body {
+    padding: 40px 20px 22px;
+  }
+
+  .ao-pop .ao-pop__heading {
+    font-size: 23px;
+  }
+}
+
+/* Corner card */
+.ao-pop.ao-pop--corner .ao-pop__media img {
+  height: 160px;
+}
+
+.ao-pop.ao-pop--corner.ao-img--left .ao-pop__media img,
+.ao-pop.ao-pop--corner.ao-img--right .ao-pop__media img,
+.ao-pop.ao-pop--corner.ao-img--background .ao-pop__media img {
+  height: 100%;
+}
+
+.ao-pop.ao-pop--corner.ao-img--background .ao-pop__body {
+  min-height: 260px;
+}
+
+.ao-pop.ao-pop--corner .ao-pop__body {
+  padding: 36px 22px 20px;
+}
+
+.ao-pop.ao-pop--corner .ao-pop__heading {
+  font-size: 22px;
+}
+
+/* Full screen */
+.ao-pop.ao-pop--fullscreen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ao-pop.ao-pop--fullscreen .ao-pop__inner {
+  flex: 1;
+  justify-content: safe center;
+}
+
+.ao-pop.ao-pop--fullscreen .ao-pop__body {
+  width: min(var(--ao-width), 100%);
+  margin-inline: auto;
+}
+
+.ao-pop.ao-pop--fullscreen .ao-pop__heading {
+  font-size: 40px;
+}
+
+.ao-pop.ao-pop--fullscreen.ao-img--top .ao-pop__media {
+  width: min(var(--ao-width), 100%);
+  margin-inline: auto;
+}
+
+.ao-pop.ao-pop--fullscreen.ao-img--left .ao-pop__body,
+.ao-pop.ao-pop--fullscreen.ao-img--right .ao-pop__body {
+  width: auto;
+  margin-inline: 0;
+}
+
+.ao-pop.ao-pop--fullscreen.ao-img--background .ao-pop__inner {
+  position: static;
+}
+
+@container (max-width: 520px) {
+  .ao-pop.ao-pop--fullscreen .ao-pop__heading {
+    font-size: 30px;
+  }
+}
+
+/* Top and bottom bars */
+.ao-pop.ao-pop--top_bar,
+.ao-pop.ao-pop--bottom_bar {
+  width: 100%;
+  border-radius: 0;
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__inner,
+.ao-pop.ao-pop--bottom_bar .ao-pop__inner {
+  flex-direction: row;
+  align-items: center;
+  width: min(var(--ao-width), 100%);
+  margin-inline: auto;
+  padding-inline: 16px 52px;
+}
+
+.ao-pop.ao-pop--top_bar.ao-img--right .ao-pop__inner,
+.ao-pop.ao-pop--bottom_bar.ao-img--right .ao-pop__inner {
+  flex-direction: row-reverse;
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__media,
+.ao-pop.ao-pop--bottom_bar .ao-pop__media {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  min-height: 0;
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__media img,
+.ao-pop.ao-pop--bottom_bar .ao-pop__media img {
+  position: static;
+  width: 56px;
+  height: 56px;
+  border-radius: calc(var(--ao-radius) / 2);
+}
+
+.ao-pop.ao-pop--top_bar.ao-img--background .ao-pop__media,
+.ao-pop.ao-pop--bottom_bar.ao-img--background .ao-pop__media {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.ao-pop.ao-pop--top_bar.ao-img--background .ao-pop__media img,
+.ao-pop.ao-pop--bottom_bar.ao-img--background .ao-pop__media img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__body,
+.ao-pop.ao-pop--bottom_bar .ao-pop__body {
+  flex: 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  min-height: 0;
+  padding: 14px 12px;
+}
+
+.ao-pop.ao-pop--top_bar.ao-align--left .ao-pop__body,
+.ao-pop.ao-pop--bottom_bar.ao-align--left .ao-pop__body {
+  justify-content: flex-start;
+}
+
+.ao-pop.ao-pop--top_bar.ao-align--right .ao-pop__body,
+.ao-pop.ao-pop--bottom_bar.ao-align--right .ao-pop__body {
+  justify-content: flex-end;
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__heading,
+.ao-pop.ao-pop--bottom_bar .ao-pop__heading {
+  font-size: 17px;
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__text,
+.ao-pop.ao-pop--bottom_bar .ao-pop__text {
+  font-size: 14px;
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__button,
+.ao-pop.ao-pop--bottom_bar .ao-pop__button {
+  min-height: 36px;
+  padding: 6px 16px;
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__signup,
+.ao-pop.ao-pop--bottom_bar .ao-pop__signup {
+  width: min(360px, 100%);
+}
+
+.ao-pop.ao-pop--top_bar .ao-pop__input,
+.ao-pop.ao-pop--bottom_bar .ao-pop__input,
+.ao-pop.ao-pop--top_bar .ao-pop__submit,
+.ao-pop.ao-pop--bottom_bar .ao-pop__submit {
+  height: 38px;
+  min-height: 38px;
+  line-height: 36px;
+  padding-block: 0;
+}
+
+/* Store placement */
+
+.ao-pop-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100%;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: hidden;
+}
+
+.ao-pop-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ao-pop-dialog::backdrop {
+  background: rgb(0 0 0 / var(--ao-overlay, 0.55));
+}
+
+.ao-pop-dialog.ao-pop-dialog--fullscreen {
+  padding: 0;
+}
+
+.ao-pop-float {
+  position: fixed;
+  z-index: 2147483000;
+  display: flex;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+}
+
+.ao-pop-float--corner {
+  right: 16px;
+  bottom: 16px;
+  width: min(var(--ao-float-width), calc(100vw - 32px));
+}
+
+.ao-pop-float--top_bar,
+.ao-pop-float--bottom_bar {
+  left: 0;
+  right: 0;
+  max-height: 70vh;
+  max-height: 70dvh;
+}
+
+.ao-pop-float--top_bar {
+  top: 0;
+}
+
+.ao-pop-float--bottom_bar {
+  bottom: 0;
+}
+
+.ao-pop-float > .ao-pop {
+  width: 100%;
+}
+
+html.ao-pop-locked {
+  overflow: hidden;
+}
+
+.ao-pop-announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ao-pop-dialog[open] > .ao-pop,
+  .ao-pop-float > .ao-pop {
+    animation: ao-pop-in 0.25s ease-out;
+  }
+}
+
+@keyframes ao-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
